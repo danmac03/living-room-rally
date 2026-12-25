@@ -3,21 +3,21 @@
 // A new version downloads only the files that changed, checks them, and is used the next time the
 // game is opened. A download that is cut or mixed up changes nothing: the old version stays.
 const FILES = {
-	"app.json": "83be26f772b3fca73662e95357f12b6b0f7b5bc31eeb6cc5695f39f23de0054f",
-	"boot.js": "236e98619c4a2e5bc0950144fe1eb36e39b4ce54b7d53a59296a84f12f2d8c5b",
-	"index.apple-touch-icon.png": "2b733dc707c0ff395aec31cc95b22df0491b9776f795c75956271a4553076c73",
+	"app.json": "2148b10231a701a57f07ed550fe7c792a682a9412ec6231f018510ab5fc2ca59",
+	"boot.js": "e90f7b887960e763a3ecad9c984789adea853876bbe2beef49a64f1ce3b0182b",
+	"index.apple-touch-icon.png": "5dc4e05fd9bed8e5b8f2b812cd385b4a5777504cbc1928a6a51b2adbfd6b9771",
 	"index.audio.position.worklet.js": "9563a71ccf01e408b2ca37f5a0c9945a49f03c24971c3c7b88bc0c8f047a74a9",
 	"index.audio.worklet.js": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-	"index.html": "c946193912cfa1b808301661542893346b1d81cbd1196ea80c2efe50d4ae79f8",
-	"index.icon-192.png": "881b903308fc6cc93b1aa3d98f3c651f643eead618c68725a894c46fcaab1ac4",
-	"index.icon.png": "bf23cbfd888a00b870846648a0130c91eb0dc18b2f9635bcb013076424e71561",
+	"index.html": "94644fd236d3f6d8522e7a7a9da0d15d6f86e8adba79937a28d258bb54a212f0",
+	"index.icon-192.png": "0f764f102dbd5a08b8e40decceae343da984e71b5c11f3d1bb7a046b71a79e07",
+	"index.icon.png": "264754bfcef55808e2f8773e2aaecf6f91d98576fce95d278cb45615bedcc59e",
 	"index.js": "c430d0e8fbfdbb756b1809ef7b5bb5a3131325ed100bd23c8ff9f353129bbd16",
-	"index.pck": "3da5434b8f22c72c4552721e283aded714151388579d745565df73b4378a17e6",
+	"index.pck": "11d09db56d4689057dc827ddfe971ff188a519bc10451d83976d7affe0136a3d",
 	"index.wasm": "ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0",
-	"shell.js": "4cf0fddaaaadec1eb4d4b27b5609add00bb06327bf22698cf13b134572aa7cbd"
+	"shell.js": "c624c7067e8b0ad8e76fbc191f1a67ef316d881ae9198933b9378cf663566218"
 };
-const STORE = "living-room-rally-files";
-const ASIDE = "living-room-rally-aside"; // what the page has just downloaded, see shell.js
+const STORE = "sock-toss-files";
+const ASIDE = "sock-toss-aside"; // what the page has just downloaded, see shell.js
 
 const keyOf = (name) => `${name}?v=${FILES[name]}`;
 
@@ -52,6 +52,8 @@ self.addEventListener("activate", (event) => {
 		const wanted = new Set(Object.keys(FILES).map((name) => new URL(keyOf(name), self.location).href));
 		const store = await caches.open(STORE);
 		for (const request of await store.keys()) if (!wanted.has(request.url)) await store.delete(request);
+		// the race that was at this address before, on a device that had kept it
+		for (const old of ["living-room-rally-files", "living-room-rally-aside"]) await caches.delete(old);
 	})());
 });
 

@@ -1,4 +1,4 @@
-Living-Room Rally is made with the Godot Engine and the Fredoka font.
+Sock Toss is made with the Godot Engine and the Fredoka font.
 The licence of Fredoka is in OFL-Fredoka.txt.
 
 Godot Engine: https://godotengine.org/license

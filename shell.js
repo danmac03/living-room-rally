@@ -10,20 +10,20 @@
 		const name = String(what && what.url || what).split("?")[0].split("/").pop();
 		if (response.ok && /^index\.(wasm|pck)$/.test(name)) {
 			const copy = response.clone();
-			caches.open("living-room-rally-aside").then((store) => store.put(name, copy)).catch(() => {});
+			caches.open("sock-toss-aside").then((store) => store.put(name, copy)).catch(() => {});
 		}
 		return response;
 	};
 })();
 
 // The engine first builds every 3D shader for all kinds of lamps, and only then the one it draws with. The game has a
-// sun, and OmniLight3D in the washing machine; without the others each of those is built faster, and the start with it. A
-// SpotLight3D or AreaLight3D in the game would stay dark on the web: take its word out here first.
+// sun and no lamps; without the others each of those is built faster, and the start with it. An OmniLight3D, SpotLight3D or
+// AreaLight3D in the game would stay dark on the web: take its word out here first.
 (() => {
 	const gl = window.WebGL2RenderingContext && WebGL2RenderingContext.prototype;
 	if (!gl) return;
 	const give = gl.shaderSource;
-	const none = ["LIGHT_SPOT", "LIGHT_AREA", "LIGHTMAP"].map((lamp) => `#define DISABLE_${lamp}\n`).join("");
+	const none = ["LIGHT_OMNI", "LIGHT_SPOT", "LIGHT_AREA", "LIGHTMAP"].map((lamp) => `#define DISABLE_${lamp}\n`).join("");
 	gl.shaderSource = function (shader, text) {
 		// the first line has to stay the first: #version
 		if (text.includes("DISABLE_LIGHT_AREA")) text = text.replace("\n", "\n" + none);
@@ -50,6 +50,14 @@
 	gl.getParameter = function (what) {
 		return what === SCISSOR_TEST && cuts.has(this) ? cuts.get(this) : getParameter.call(this, what);
 	};
+})();
+
+// Telephones have up to 3.5 points in each direction for one of the page. Nobody sees the difference to 2, but the card has to
+// fill three times as many.
+(() => {
+	const real = Object.getOwnPropertyDescriptor(window, "devicePixelRatio");
+	if (!real || !real.get) return;
+	Object.defineProperty(window, "devicePixelRatio", { configurable: true, get: () => Math.min(real.get.call(window), 2) });
 })();
 
 (() => {
