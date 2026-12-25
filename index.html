@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+		<!-- The page around the game (export_presets.cfg: html/custom_html_shell). -->
+		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, viewport-fit=cover">
+		<title>Living-Room Rally</title>
+		<style>
+html, body { margin: 0; height: 100%; overflow: hidden; background: #f2d3a4; touch-action: none; user-select: none; -webkit-user-select: none; }
+canvas { display: block; outline: none; }
+#loading {
+	position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5vh;
+	background: linear-gradient(#e98d4f, #f6c57c 70%, #fff0d2); color: #fff4dc; transition: opacity 0.4s;
+	font: 700 min(9vw, 15vh) "Arial Rounded MT Bold", Arial, sans-serif; text-align: center;
+	-webkit-text-stroke: min(1.4vw, 2.2vh) #4a2b22; paint-order: stroke fill;
+}
+#loading.over { opacity: 0; pointer-events: none; }
+#way { width: 56vw; height: 6vh; border: 0.8vh solid #4a2b22; border-radius: 9vh; background: #fff6e4; overflow: hidden; }
+#done { height: 100%; width: 100%; background: #e4473c; border-radius: 9vh; transform: translateX(-100%); transition: transform 0.4s; }
+#trouble { display: none; font-size: min(4vw, 6vh); -webkit-text-stroke-width: 1vh; }
+		</style>
+		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+<link rel="manifest" href="app.json"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="robots" content="noindex">
+	</head>
+	<body>
+		<canvas id="canvas"></canvas>
+		<div id="loading"><div id="name"></div><div id="way"><div id="done"></div></div><div id="trouble"></div></div>
+		<script src="shell.js"></script>
+		<script src="index.js"></script>
+		<script src="boot.js"></script>
+	</body>
+</html>
+
