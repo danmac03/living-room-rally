@@ -4,7 +4,7 @@
 // game is opened. A download that is cut or mixed up changes nothing: the old version stays.
 const FILES = {
 	"app.json": "2148b10231a701a57f07ed550fe7c792a682a9412ec6231f018510ab5fc2ca59",
-	"boot.js": "ff2f2780c52588bdbed16eca3636f93615772192566f39bd144300ecacd8db75",
+	"boot.js": "aa3b4252bc8390d6e7960716718c17adc4159ccc985bde74db6aae2e0854eee5",
 	"index.apple-touch-icon.png": "5dc4e05fd9bed8e5b8f2b812cd385b4a5777504cbc1928a6a51b2adbfd6b9771",
 	"index.audio.position.worklet.js": "9563a71ccf01e408b2ca37f5a0c9945a49f03c24971c3c7b88bc0c8f047a74a9",
 	"index.audio.worklet.js": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
@@ -12,7 +12,7 @@ const FILES = {
 	"index.icon-192.png": "0f764f102dbd5a08b8e40decceae343da984e71b5c11f3d1bb7a046b71a79e07",
 	"index.icon.png": "264754bfcef55808e2f8773e2aaecf6f91d98576fce95d278cb45615bedcc59e",
 	"index.js": "c430d0e8fbfdbb756b1809ef7b5bb5a3131325ed100bd23c8ff9f353129bbd16",
-	"index.pck": "eccd5ada4c51ffdbf2f60f656d409d94646a6faa69fa81a53743bf3ae59abcc5",
+	"index.pck": "f9320fa4a0c1f7c2576a5ac3be35e1bda9151b189ce8e8c668329ba3e466bb9b",
 	"index.wasm": "ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0",
 	"shell.js": "c624c7067e8b0ad8e76fbc191f1a67ef316d881ae9198933b9378cf663566218"
 };
